@@ -1,0 +1,106 @@
+/* SMPN 4 Cipeundeuy — Jadwal Pelajaran Offline */
+:root{
+  --primary:#1e3a8a; --primary-2:#1e40af; --accent:#10b981;
+  --bg:#f8fafc; --card:#ffffff; --border:#e2e8f0; --text:#0f172a;
+  --muted:#64748b; --amber:#f59e0b; --amber-bg:#fef3c7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+.container{max-width:1600px;margin:0 auto;padding:16px 20px}
+/* Header */
+.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 60%,#312e81 100%);color:#fff;padding:20px 24px;border-radius:0 0 24px 24px;box-shadow:0 10px 30px rgba(30,58,138,.25)}
+.hero-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hero-logo{width:78px;height:78px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.hero-title{font-family:"Plus Jakarta Sans","Inter",sans-serif;font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.hero-sub{opacity:.85;font-size:14px;margin-top:4px}
+.hero-actions{margin-left:auto;display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;transition:all .15s;border:1px solid transparent}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.25)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-2)}
+.btn-outline{background:#fff;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{background:#f1f5f9}
+.btn-danger{background:#dc2626;color:#fff}
+/* Status cards */
+.status-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-top:20px}
+@media (max-width:900px){.status-grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 4px 16px rgba(15,23,42,.06)}
+.card-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.clock{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:64px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;color:var(--primary);margin-top:8px}
+.clock-date{color:var(--muted);font-size:15px;margin-top:6px;font-weight:500}
+.next-time{font-family:"Plus Jakarta Sans",sans-serif;font-size:36px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;margin-top:8px}
+.next-label{color:var(--text);font-size:14px;margin-top:6px}
+.countdown{color:var(--muted);font-size:13px;margin-top:2px}
+.now-lesson{margin-top:8px;padding:10px 12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px}
+.now-lesson-title{font-weight:700;color:#065f46;font-size:15px}
+.now-lesson-time{font-size:12px;color:#047857;margin-top:2px}
+/* Day tabs */
+.day-tabs{display:flex;gap:6px;margin:20px 0 12px;background:#fff;padding:6px;border-radius:14px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.day-tab{flex:1;padding:10px 14px;border-radius:10px;font-weight:600;color:var(--muted);text-align:center;transition:all .15s;font-size:14px}
+.day-tab.active{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(30,58,138,.3)}
+.day-tab:hover:not(.active){background:#f1f5f9;color:var(--text)}
+/* Schedule table */
+.board{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.board-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--primary);color:#fff;padding:14px 10px;font-weight:700;text-align:center;font-size:13px;letter-spacing:.02em}
+thead th:first-child,thead th:nth-child(2){text-align:left}
+tbody td{padding:8px 6px;text-align:center;border-top:1px solid var(--border);vertical-align:middle}
+tbody tr:nth-child(even) td{background:#f8fafc}
+tbody tr.now td{background:#ecfdf5!important;box-shadow:inset 0 0 0 2px #10b981}
+tbody tr.special td{background:#f1f5f9}
+tbody tr.special.istirahat td{background:var(--amber-bg)}
+.time-col{font-family:"Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;text-align:left!important;padding-left:14px!important;white-space:nowrap}
+.period-col{font-weight:800;color:var(--text);width:50px}
+.subject-chip{display:inline-flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:10px;color:#fff;font-weight:700;min-width:74px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.subject-chip .s-short{font-size:13px;line-height:1.15}
+.subject-chip .s-teach{font-size:10px;opacity:.9;margin-top:2px;font-weight:500}
+.special-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border-radius:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:#fff}
+.special-bar.opsih{background:#475569}
+.special-bar.upacara{background:#dc2626}
+.special-bar.gls{background:#4f46e5}
+.special-bar.burak{background:#c026d3}
+.special-bar.paduan{background:#9333ea}
+.special-bar.rohis{background:#059669}
+.special-bar.istirahat{background:#f59e0b}
+/* Settings */
+.settings-tabs{display:flex;gap:6px;margin-bottom:20px;background:#fff;padding:6px;border-radius:14px;border:1px solid var(--border);flex-wrap:wrap}
+.settings-tab{padding:10px 18px;border-radius:10px;font-weight:600;color:var(--muted);font-size:14px}
+.settings-tab.active{background:var(--primary);color:#fff}
+.settings-tab:hover:not(.active){background:#f1f5f9;color:var(--text)}
+.field{display:block;margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:13px;margin-bottom:6px;color:var(--text)}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.field input:focus,.field select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(30,58,138,.15)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:700px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.list-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:#fff}
+.list-row input,.list-row select{padding:6px 10px;border:1px solid var(--border);border-radius:8px;flex:1}
+.list-row .del{color:#dc2626;padding:6px 10px;border-radius:8px}
+.list-row .del:hover{background:#fee2e2}
+.tag{display:inline-block;padding:3px 8px;background:#e0e7ff;color:#3730a3;border-radius:6px;font-size:11px;font-weight:700}
+.pin-screen{max-width:400px;margin:60px auto;text-align:center;padding:40px}
+.pin-input{font-size:32px!important;text-align:center;letter-spacing:8px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800}
+.editor-cell{padding:2px}
+.editor-cell input{width:44px;padding:4px;text-align:center;border:1px solid var(--border);border-radius:6px;font-family:monospace;font-weight:700}
+.editor-cell input:focus{outline:none;border-color:var(--primary)}
+.section-title{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px;margin:0 0 4px}
+.section-desc{color:var(--muted);font-size:14px;margin-bottom:20px}
+/* Toast */
+#toast{position:fixed;bottom:20px;right:20px;background:var(--primary);color:#fff;padding:14px 20px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;transform:translateY(20px);transition:all .3s;z-index:1000;max-width:400px;font-weight:600}
+#toast.show{opacity:1;transform:translateY(0)}
+/* Unlock overlay */
+#unlock-overlay{position:fixed;inset:0;background:rgba(15,23,42,.9);z-index:2000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.unlock-card{background:#fff;padding:40px;border-radius:24px;text-align:center;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.unlock-card h2{margin:0 0 8px;font-family:"Plus Jakarta Sans",sans-serif;font-size:22px}
+.unlock-card p{color:var(--muted);margin:0 0 20px;font-size:14px;line-height:1.5}
+.unlock-card .btn{width:100%;padding:14px;font-size:15px;justify-content:center}
+.icon{width:20px;height:20px;flex-shrink:0}
+/* Kbd */
+kbd{display:inline-block;padding:2px 6px;background:#f1f5f9;border:1px solid var(--border);border-radius:4px;font-family:monospace;font-size:12px}
+.help-text{font-size:12px;color:var(--muted);margin-top:4px}

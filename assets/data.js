@@ -1,0 +1,118 @@
+// Data seed: SMPN 4 Cipeundeuy — Semester 1 TP 2026/2027
+window.APP_DATA = (function () {
+  const CLASSES = ["VII-A","VII-B","VIII-A","VIII-B","IX-A","IX-B","IX-C"];
+  const DAYS = [
+    {id:"senin",label:"Senin",jsDay:1},
+    {id:"selasa",label:"Selasa",jsDay:2},
+    {id:"rabu",label:"Rabu",jsDay:3},
+    {id:"kamis",label:"Kamis",jsDay:4},
+    {id:"jumat",label:"Jumat",jsDay:5},
+  ];
+  const SUBJECTS = [
+    {code:"PAIBP",short:"PAIBP",name:"Pendidikan Agama Islam & Budi Pekerti",bg:"#059669"},
+    {code:"IPA",short:"IPA",name:"Ilmu Pengetahuan Alam",bg:"#22c55e"},
+    {code:"BING",short:"B.INGGRIS",name:"Bahasa Inggris",bg:"#d946ef"},
+    {code:"BIND",short:"B.INDO",name:"Bahasa Indonesia",bg:"#f43f5e"},
+    {code:"MTK",short:"MTK",name:"Matematika",bg:"#0ea5e9"},
+    {code:"SB",short:"SB",name:"Seni Budaya",bg:"#ec4899"},
+    {code:"PP",short:"PP",name:"Pendidikan Pancasila",bg:"#6366f1"},
+    {code:"PJOK",short:"PJOK",name:"PJOK",bg:"#f97316"},
+    {code:"IPS",short:"IPS",name:"Ilmu Pengetahuan Sosial",bg:"#f59e0b"},
+    {code:"BK",short:"BK",name:"Bimbingan Konseling",bg:"#64748b"},
+    {code:"BSUN",short:"B.SUNDA",name:"Bahasa Sunda",bg:"#14b8a6"},
+    {code:"INF",short:"INF",name:"Informatika",bg:"#0891b2"},
+  ];
+  const TEACHERS = [
+    {code:"01",name:"Syamsul Ma'arif. BZ, S.Pd.I",subject:"PAIBP"},
+    {code:"02",name:"Dede Sumiarsih, S.Pd.I",subject:"IPA"},
+    {code:"03",name:"Lina Malahati, S.Pd.",subject:"BING"},
+    {code:"04",name:"Mulyanto Sutrisno, S.Pd.",subject:"BIND"},
+    {code:"05",name:"Teguh Wiryanto, S.Pd.",subject:"MTK"},
+    {code:"06",name:"Ai Kartini, S.Pd.",subject:"SB"},
+    {code:"07",name:"Endang Setyaningsih, S.Pd.",subject:"PP"},
+    {code:"08",name:"Atika Agustina, S.Pd.",subject:"PJOK"},
+    {code:"09",name:"Nining Yuningsih, S.Pd.",subject:"IPS"},
+    {code:"10",name:"Peti Pitriani, S.Pd.",subject:"BK"},
+    {code:"11",name:"Esa Wulandari, S.Pd.",subject:"BSUN"},
+    {code:"12",name:"Angga Wibawa",subject:"MTK"},
+    {code:"13",name:"Rizka Ramdani, S.Kom",subject:"INF"},
+  ];
+  const L = (period,start,end,arr) => ({kind:"lesson",period,start,end,cells:Object.fromEntries(CLASSES.map((c,i)=>[c,arr[i]]))});
+  const S = (period,start,end,label,icon) => ({kind:"special",period,start,end,label,icon});
+  const SCHEDULE = {
+    senin:{rows:[
+      S("","06.00","06.35","OPSIH","opsih"),
+      S("0","06.35","07.30","UPACARA","upacara"),
+      L("1","07.30","08.05",["08","09","07","03","02","01","05"]),
+      L("2","08.05","08.40",["08","09","07","03","02","01","05"]),
+      L("3","08.40","09.15",["08","06","07","11","02","01","05"]),
+      L("4","09.15","09.50",["12","06","04","11","07","05","02"]),
+      S("","09.50","10.25","ISTIRAHAT","istirahat"),
+      L("5","10.25","11.00",["12","06","04","09","07","05","02"]),
+      L("6","11.00","11.35",["12","10","11","09","07","05","02"]),
+      L("7","11.35","12.10",["06","07","11","04","08","02","10"]),
+      L("8","12.10","12.45",["06","07","09","04","08","02","03"]),
+      L("9","12.45","13.20",["06","07","09","04","08","02","03"]),
+    ]},
+    selasa:{rows:[
+      S("","06.00","06.35","OPSIH","opsih"),
+      S("0","06.35","07.00","GLS (Gerakan Literasi Sekolah)","gls"),
+      L("1","07.00","07.35",["01","02","13","08","09","05","04"]),
+      L("2","07.35","08.10",["01","02","13","08","09","05","04"]),
+      L("3","08.10","08.45",["01","02","04","08","05","09","13"]),
+      L("4","08.45","09.20",["02","08","04","03","05","09","13"]),
+      L("5","09.20","09.55",["02","08","01","03","04","06","11"]),
+      S("","09.55","10.30","ISTIRAHAT","istirahat"),
+      L("6","10.30","11.05",["07","03","10","13","04","06","11"]),
+      L("7","11.05","11.40",["07","03","02","13","04","06","08"]),
+      L("8","11.40","12.15",["09","13","02","05","03","04","08"]),
+      L("9","12.15","12.50",["09","13","02","05","03","04","08"]),
+    ]},
+    rabu:{rows:[
+      S("","06.00","06.35","OPSIH","opsih"),
+      S("0","06.35","07.00","BURAK (Rabu Bergerak)","burak"),
+      L("1","07.00","07.35",["07","01","09","06","04","08","02"]),
+      L("2","07.35","08.10",["07","01","09","06","04","08","02"]),
+      L("3","08.10","08.45",["07","01","05","06","04","08","09"]),
+      L("4","08.45","09.20",["03","12","05","02","13","04","09"]),
+      L("5","09.20","09.55",["03","12","05","02","13","04","06"]),
+      S("","09.55","10.30","ISTIRAHAT","istirahat"),
+      L("6","10.30","11.05",["12","08","03","02","01","13","06"]),
+      L("7","11.05","11.40",["12","08","03","04","01","13","06"]),
+      L("8","11.40","12.15",["13","09","02","04","01","03","05"]),
+      L("9","12.15","12.50",["13","09","02","04","10","03","05"]),
+    ]},
+    kamis:{rows:[
+      S("","06.00","06.35","OPSIH","opsih"),
+      S("0","06.35","07.00","PADUAN SUARA","paduan"),
+      L("1","07.00","07.35",["07","08","04","09","02","11","03"]),
+      L("2","07.35","08.10",["07","08","04","09","02","11","03"]),
+      L("3","08.10","08.45",["09","08","03","05","06","02","07"]),
+      L("4","08.45","09.20",["09","11","03","05","06","02","07"]),
+      L("5","09.20","09.55",["10","11","01","05","06","09","07"]),
+      S("","09.55","10.30","ISTIRAHAT","istirahat"),
+      L("6","10.30","11.05",["03","02","01","10","11","09","04"]),
+      L("7","11.05","11.40",["03","02","08","01","05","07","04"]),
+      L("8","11.40","12.15",["11","03","08","01","05","07","09"]),
+      L("9","12.15","12.50",["11","03","08","01","05","07","09"]),
+    ]},
+    jumat:{rows:[
+      S("","06.00","06.35","OPSIH","opsih"),
+      S("0","06.35","07.00","ROHIS","rohis"),
+      L("1","07.00","07.35",["02","08","05","07","09","03","04"]),
+      L("2","07.35","08.10",["02","08","05","07","09","03","04"]),
+      L("3","08.10","08.45",["02","12","06","07","11","10","01"]),
+      S("","08.45","09.20","ISTIRAHAT","istirahat"),
+      L("5","09.20","09.55",["07","12","06","02","03","04","01"]),
+      L("6","09.55","10.30",["07","12","06","02","03","04","01"]),
+    ]},
+  };
+  const BELL_PRESETS = [
+    {id:"beep-short",label:"Beep Pendek",pattern:[880,200,100,880,200]},
+    {id:"beep-long",label:"Beep Panjang",pattern:[660,800]},
+    {id:"chime-3",label:"Chime 3 Nada",pattern:[523,250,100,659,250,100,784,500]},
+    {id:"bell-school",label:"Bel Sekolah Klasik",pattern:[1000,400,150,1000,400,150,1000,800]},
+    {id:"gentle",label:"Lembut",pattern:[523,400,200,659,400,200,784,600]},
+  ];
+  return {CLASSES,DAYS,SUBJECTS,TEACHERS,SCHEDULE,BELL_PRESETS};
+})();
